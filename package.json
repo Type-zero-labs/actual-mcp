@@ -12,6 +12,7 @@
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "smoke": "node scripts/smoke.mjs",
     "typecheck": "tsc --noEmit"
   },
   "keywords": ["mcp", "model-context-protocol", "actual-budget", "actualbudget", "personal-finance", "ai-agents", "claude", "tool-safety"],

@@ -1,5 +1,8 @@
 # actual-mcp
 
+[![CI](https://github.com/Type-zero-labs/actual-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Type-zero-labs/actual-mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-informational.svg)](./LICENSE)
+
 **An [MCP](https://modelcontextprotocol.io) server for [Actual Budget](https://actualbudget.org) — with a per-tool safety layer.**
 
 Actual has no HTTP or MCP surface of its own; it ships a Node SDK. This wraps that SDK as an MCP server so any agent — Claude Desktop, Cursor, your own — can read and edit your budget in natural language.
@@ -144,12 +147,33 @@ The human reading the transcript sees precisely what "yes" authorized.
 - **Wrong or empty data** — the Sync ID points at a different budget file. Re-copy it from Settings → Show advanced settings → Sync ID.
 - **Tools don't appear in Claude Desktop** — fully quit and reopen; check the config file is valid JSON.
 
+## Verify your setup
+
+Before wiring it into an agent, confirm the server can reach your Actual instance. This prints **only counts** — never names or amounts:
+
+```bash
+ACTUAL_SERVER_URL=https://actual.example.com \
+ACTUAL_SYNC_ID=your-sync-id \
+ACTUAL_PASSWORD=your-password \
+npm run smoke
+```
+
+```
+✓ connected to Actual
+  accounts:        1
+  categories:      63
+  category groups: 17
+  budget months:   21
+✓ clean shutdown
+```
+
 ## Develop
 
 ```bash
 npm install
 npm run build
 npm run inspect          # @modelcontextprotocol/inspector against the built server
+npm run smoke            # connection check (counts only)
 ```
 
 ## License
