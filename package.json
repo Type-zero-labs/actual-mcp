@@ -1,0 +1,32 @@
+{
+  "name": "actual-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Actual Budget — with a per-tool safety layer: every mutating tool declares whether it is destructive and whether it needs confirmation before an agent can run it.",
+  "type": "module",
+  "bin": {
+    "actual-mcp": "dist/index.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["mcp", "model-context-protocol", "actual-budget", "actualbudget", "personal-finance", "ai-agents", "claude", "tool-safety"],
+  "license": "MIT",
+  "author": "Mauricio Juba <mauriciojuba@pm.me> (https://mauriciojuba.com)",
+  "repository": { "type": "git", "url": "https://github.com/Type-zero-labs/actual-mcp" },
+  "dependencies": {
+    "@actual-app/api": "^26.5.0",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0",
+    "zod-to-json-schema": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": { "node": ">=20" }
+}
